@@ -20,7 +20,7 @@ const app = express()
 
 app.get('/send-fpl-summary', async (req, res) => {
   try {
-    console.log("➡️ Fetching FPL summary...")
+    console.log(" Fetching FPL summary...")
     const summary = await FPL()
     console.log("Summary result:", summary)
 
@@ -43,7 +43,7 @@ app.get('/send-fpl-summary', async (req, res) => {
 
 cron.schedule('0 9 * * 2', async () => {
   try {
-    console.log("⏰ Running weekly FPL summary...")
+    console.log(" Running weekly FPL summary...")
     const summary = await FPL()
     await client.messages.create({
       from: process.env.TWILIO_WHATSAPP_NUMBER,
